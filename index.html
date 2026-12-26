@@ -246,18 +246,19 @@
   </article>
 
   <article class="card hero">
-    <span class="badge best">Берут чаще всего</span>
+    <span class="badge best" id="holiday-pair-badge" hidden>Новогодняя акция</span>
     <h3>Основной + сегмент</h3>
-    <p class="tag">Базовый гайд плюс ваш сегмент — эконом или стандарт-комфорт.</p>
+    <p class="tag">Выберите «Эконом», «Стандарт-комфорт» или «Премиум».</p>
     <div class="prices" data-guide="bundle_econom"><span class="now">…</span><span class="was">…</span><span class="save">…</span></div>
-    <p class="spec">45–47 страниц · два PDF · шпаргалки и чек-листы</p>
+    <p class="spec">45–50 страниц · два PDF · шпаргалки и чек-листы</p>
     <details><summary>Что внутри</summary><ul>
       <li>Бюджет, контроль этапов, договор, 5 конфликтов с бригадой</li>
       <li>Сегментная часть: бренды с ценами под ваш бюджет</li>
       <li>Обе шпаргалки и два чек-листа для печати</li>
     </ul></details>
-    <button class="btn primary" data-buy="bundle_econom">Базовый + Эконом — <span class="p">…</span></button>
-    <button class="btn primary" data-buy="bundle_standard">Базовый + Стандарт-комфорт — <span class="p">…</span></button>
+    <button class="btn primary" data-buy="bundle_econom">Основной + Эконом — <span class="p">…</span></button>
+    <button class="btn primary" data-buy="bundle_standard">Основной + Стандарт-комфорт — <span class="p">…</span></button>
+    <button class="btn primary" data-buy="bundle_premium">Основной + Премиум — <span class="p">…</span></button>
   </article>
 
   <article class="card">
@@ -397,6 +398,10 @@
         Math.min(Math.max(1, promoEnd - Date.now()), 2147483647));
     }
     var PRICES = cfg.prices;
+    var holidayBadge = document.getElementById("holiday-pair-badge");
+    holidayBadge.hidden = !promoActive || !PRICES.bundle_econom || !PRICES.bundle_standard ||
+      !PRICES.bundle_premium || PRICES.bundle_econom[0] !== PRICES.bundle_standard[0] ||
+      PRICES.bundle_econom[0] !== PRICES.bundle_premium[0];
     var d1 = document.getElementById("promo-until"), d2 = document.getElementById("promo-until-full");
     if (d1) d1.textContent = until.getDate() + " " + MONTHS[until.getMonth()];
     if (d2) d2.textContent = until.getDate() + " " + MONTHS[until.getMonth()] + " " + until.getFullYear();
